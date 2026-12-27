@@ -1,0 +1,62 @@
+[
+ {
+  "id": "r1",
+  "name": "Sagar Veg Corner",
+  "area": "Koramangala",
+  "lat": 12.9352,
+  "lon": 77.6245,
+  "open_time": "07:00",
+  "close_time": "23:00",
+  "prep_minutes": 15
+ },
+ {
+  "id": "r2",
+  "name": "Biryani House",
+  "area": "Indiranagar",
+  "lat": 12.9719,
+  "lon": 77.6412,
+  "open_time": "11:00",
+  "close_time": "23:30",
+  "prep_minutes": 30
+ },
+ {
+  "id": "r3",
+  "name": "Jain Bhojanalaya",
+  "area": "Jayanagar",
+  "lat": 12.9279,
+  "lon": 77.5838,
+  "open_time": "08:00",
+  "close_time": "22:00",
+  "prep_minutes": 20
+ },
+ {
+  "id": "r4",
+  "name": "Midnight Rolls",
+  "area": "Koramangala",
+  "lat": 12.9341,
+  "lon": 77.6101,
+  "open_time": "18:00",
+  "close_time": "03:00",
+  "prep_minutes": 10
+ },
+ {
+  "id": "r5",
+  "name": "Green Bowl",
+  "area": "HSR Layout",
+  "lat": 12.9116,
+  "lon": 77.6389,
+  "open_time": "00:00",
+  "close_time": "00:00",
+  "prep_minutes": 15
+ },
+ {
+  "id": "r6",
+  "name": "Far Away Dhaba",
+  "area": "Devanahalli",
+  "lat": 13.2473,
+  "lon": 77.712,
+  "open_time": "00:00",
+  "close_time": "00:00",
+  "prep_minutes": 25
+ }
+]

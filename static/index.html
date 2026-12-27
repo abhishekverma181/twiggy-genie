@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Twiggy Genie</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px system-ui,sans-serif;background:#f6f4f1;color:#222}
+header{background:#e8590c;color:#fff;padding:10px 16px;display:flex;justify-content:space-between;align-items:center}
+main{display:grid;grid-template-columns:1fr 300px;gap:12px;max-width:1000px;margin:12px auto;padding:0 12px}
+.box{background:#fff;border-radius:10px;padding:12px}#log{height:65vh;overflow:auto}
+.me,.bot{padding:8px 12px;border-radius:10px;margin:6px 0;white-space:pre-wrap;max-width:85%}
+.me{background:#ffe8d9;margin-left:auto}.bot{background:#f0f0f0}
+details{font-size:12px;color:#666;margin:4px 0}pre{white-space:pre-wrap;word-break:break-word}
+input,select,button{font:inherit;padding:8px;border:1px solid #ccc;border-radius:8px}
+button{background:#e8590c;color:#fff;border:0;cursor:pointer}form{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+#msg{flex:1}#auth{max-width:340px;margin:40px auto}#auth input{width:100%}.hide{display:none!important}
+@media(max-width:700px){main{grid-template-columns:1fr}}
+</style></head><body>
+<header><b>Twiggy Genie</b><button id="out" class="hide">Log out</button></header>
+<div id="auth" class="box">
+ <form id="af"><input id="email" type="email" placeholder="Email" required>
+ <input id="pw" type="password" placeholder="Password (8+ characters)" required minlength="8">
+ <button value="login">Log in</button><button value="signup">Sign up</button></form><p id="aerr"></p>
+</div>
+<main id="app" class="hide">
+ <section class="box"><div id="log"></div>
+  <form id="cf"><input id="msg" placeholder="Try: 2 masala dosa" autocomplete="off" required><button>Send</button></form></section>
+ <aside>
+  <div class="box"><b>Cart</b><div id="cart"></div></div><br>
+  <div class="box"><b>Profile</b><form id="pf">
+   <select id="diet"><option>any</option><option>veg</option><option>eggetarian</option><option>jain</option></select>
+   <input id="al" placeholder="Allergies, e.g. peanut, dairy">
+   <input id="lat" type="number" step="any" placeholder="Latitude"><input id="lon" type="number" step="any" placeholder="Longitude">
+   <button>Save</button></form><details><summary>My API token (for MCP clients)</summary><pre id="tok"></pre></details></div>
+ </aside>
+</main>
+<script>
+const $=id=>document.getElementById(id);let token=null;
+try{token=localStorage.getItem('t')}catch(e){}
+const api=async(url,body)=>{const r=await fetch(url,{method:body?'POST':'GET',
+ headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:body&&JSON.stringify(body)});
+ const d=await r.json();if(r.status===401&&token)logout();if(!r.ok)throw Error(d.error);return d};
+function add(tag,cls,text,parent=$('log')){const e=document.createElement(tag);if(cls)e.className=cls;
+ e.textContent=text;parent.appendChild(e);$('log').scrollTop=1e9;return e}
+async function cart(){const c=await api('/api/cart');$('cart').textContent='';
+ c.lines.forEach(l=>add('div','',`${l.qty} × ${l.name} — ₹${l.qty*l.price}`,$('cart')));
+ add('p','',c.lines.length?'Total ₹'+c.total:'Empty',$('cart'))}
+function fill(p){$('diet').value=p.diet;$('al').value=p.allergies.join(', ');$('lat').value=p.lat;$('lon').value=p.lon}
+async function show(){$('auth').classList.toggle('hide',!!token);$('app').classList.toggle('hide',!token);
+ $('out').classList.toggle('hide',!token);if(!token)return;$('tok').textContent=token;fill(await api('/api/profile'));cart()}
+function logout(){token=null;try{localStorage.removeItem('t')}catch(e){}$('log').textContent='';show()}
+$('out').onclick=logout;
+$('af').onsubmit=async e=>{e.preventDefault();$('aerr').textContent='';token=null;
+ try{token=(await api('/api/'+e.submitter.value,{email:$('email').value,password:$('pw').value})).token;
+ try{localStorage.setItem('t',token)}catch(x){}show()}catch(x){$('aerr').textContent=x.message}};
+$('pf').onsubmit=async e=>{e.preventDefault();try{fill(await api('/api/profile',{diet:$('diet').value,
+ allergies:$('al').value.split(','),lat:+$('lat').value,lon:+$('lon').value}));add('div','bot','Profile saved.')}
+ catch(x){add('div','bot',x.message)}};
+$('cf').onsubmit=async e=>{e.preventDefault();const m=$('msg').value;$('msg').value='';add('div','me',m);
+ const btn=$('cf').querySelector('button');btn.disabled=true;let bubble=null;
+ try{const r=await fetch('/api/chat',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},
+  body:JSON.stringify({message:m})});
+  if(!r.ok)throw Error((await r.json()).error);
+  const rd=r.body.getReader(),dec=new TextDecoder();let buf='';
+  for(;;){const{value,done}=await rd.read();if(done)break;buf+=dec.decode(value,{stream:true});
+   const chunks=buf.split('\n\n');buf=chunks.pop();
+   for(const c of chunks){const v=JSON.parse(c.slice(6));
+    if(v.type==='text'){bubble=bubble||add('div','bot','');bubble.textContent+=v.text;$('log').scrollTop=1e9}
+    else if(v.type==='error'){add('div','bot',v.text)}
+    else if(v.type!=='done'){bubble=null;const d=add('details','','');add('summary','',(v.type==='tool_call'?'→ ':'← ')+v.name,d);
+     add('pre','',JSON.stringify(v.args||v.result,null,1),d);if(v.type==='tool_result')cart()}}}
+ }catch(x){add('div','bot',x.message)}btn.disabled=false;cart()};
+show();
+</script></body></html>

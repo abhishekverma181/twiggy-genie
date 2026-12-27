@@ -1,0 +1,279 @@
+[
+ {
+  "id": "m1",
+  "restaurant_id": "r1",
+  "name": "Masala Dosa",
+  "price": 90,
+  "diet": "veg",
+  "jain": false,
+  "spice": 2,
+  "allergens": [],
+  "available": true
+ },
+ {
+  "id": "m2",
+  "restaurant_id": "r1",
+  "name": "Plain Dosa",
+  "price": 70,
+  "diet": "veg",
+  "jain": false,
+  "spice": 0,
+  "allergens": [],
+  "available": true
+ },
+ {
+  "id": "m3",
+  "restaurant_id": "r1",
+  "name": "Idli Sambar",
+  "price": 60,
+  "diet": "veg",
+  "jain": false,
+  "spice": 1,
+  "allergens": [],
+  "available": true
+ },
+ {
+  "id": "m4",
+  "restaurant_id": "r1",
+  "name": "Paneer Butter Masala",
+  "price": 220,
+  "diet": "veg",
+  "jain": false,
+  "spice": 1,
+  "allergens": [
+   "dairy",
+   "nuts"
+  ],
+  "available": true
+ },
+ {
+  "id": "m5",
+  "restaurant_id": "r1",
+  "name": "Filter Coffee",
+  "price": 40,
+  "diet": "veg",
+  "jain": true,
+  "spice": 0,
+  "allergens": [
+   "dairy"
+  ],
+  "available": true
+ },
+ {
+  "id": "m6",
+  "restaurant_id": "r2",
+  "name": "Chicken Biryani",
+  "price": 280,
+  "diet": "nonveg",
+  "jain": false,
+  "spice": 3,
+  "allergens": [
+   "dairy"
+  ],
+  "available": true
+ },
+ {
+  "id": "m7",
+  "restaurant_id": "r2",
+  "name": "Mild Chicken Biryani",
+  "price": 270,
+  "diet": "nonveg",
+  "jain": false,
+  "spice": 1,
+  "allergens": [
+   "dairy"
+  ],
+  "available": true
+ },
+ {
+  "id": "m8",
+  "restaurant_id": "r2",
+  "name": "Veg Biryani",
+  "price": 220,
+  "diet": "veg",
+  "jain": false,
+  "spice": 2,
+  "allergens": [
+   "dairy"
+  ],
+  "available": true
+ },
+ {
+  "id": "m9",
+  "restaurant_id": "r2",
+  "name": "Egg Biryani",
+  "price": 240,
+  "diet": "egg",
+  "jain": false,
+  "spice": 2,
+  "allergens": [
+   "egg"
+  ],
+  "available": true
+ },
+ {
+  "id": "m10",
+  "restaurant_id": "r2",
+  "name": "Mutton Biryani",
+  "price": 380,
+  "diet": "nonveg",
+  "jain": false,
+  "spice": 3,
+  "allergens": [
+   "dairy"
+  ],
+  "available": true
+ },
+ {
+  "id": "m11",
+  "restaurant_id": "r3",
+  "name": "Jain Thali",
+  "price": 180,
+  "diet": "veg",
+  "jain": true,
+  "spice": 1,
+  "allergens": [
+   "dairy",
+   "gluten"
+  ],
+  "available": true
+ },
+ {
+  "id": "m12",
+  "restaurant_id": "r3",
+  "name": "Jain Pav Bhaji",
+  "price": 140,
+  "diet": "veg",
+  "jain": true,
+  "spice": 2,
+  "allergens": [
+   "dairy",
+   "gluten"
+  ],
+  "available": true
+ },
+ {
+  "id": "m13",
+  "restaurant_id": "r3",
+  "name": "Jain Khichdi",
+  "price": 120,
+  "diet": "veg",
+  "jain": true,
+  "spice": 0,
+  "allergens": [],
+  "available": true
+ },
+ {
+  "id": "m14",
+  "restaurant_id": "r3",
+  "name": "Sweet Lassi",
+  "price": 60,
+  "diet": "veg",
+  "jain": true,
+  "spice": 0,
+  "allergens": [
+   "dairy"
+  ],
+  "available": true
+ },
+ {
+  "id": "m15",
+  "restaurant_id": "r4",
+  "name": "Paneer Roll",
+  "price": 130,
+  "diet": "veg",
+  "jain": false,
+  "spice": 2,
+  "allergens": [
+   "dairy",
+   "gluten"
+  ],
+  "available": true
+ },
+ {
+  "id": "m16",
+  "restaurant_id": "r4",
+  "name": "Egg Roll",
+  "price": 110,
+  "diet": "egg",
+  "jain": false,
+  "spice": 2,
+  "allergens": [
+   "egg",
+   "gluten"
+  ],
+  "available": true
+ },
+ {
+  "id": "m17",
+  "restaurant_id": "r4",
+  "name": "Chicken Roll",
+  "price": 160,
+  "diet": "nonveg",
+  "jain": false,
+  "spice": 3,
+  "allergens": [
+   "gluten"
+  ],
+  "available": true
+ },
+ {
+  "id": "m18",
+  "restaurant_id": "r5",
+  "name": "Peanut Salad",
+  "price": 190,
+  "diet": "veg",
+  "jain": false,
+  "spice": 0,
+  "allergens": [
+   "peanut"
+  ],
+  "available": true
+ },
+ {
+  "id": "m19",
+  "restaurant_id": "r5",
+  "name": "Sprout Salad",
+  "price": 150,
+  "diet": "veg",
+  "jain": true,
+  "spice": 0,
+  "allergens": [],
+  "available": true
+ },
+ {
+  "id": "m20",
+  "restaurant_id": "r5",
+  "name": "Fruit Bowl",
+  "price": 140,
+  "diet": "veg",
+  "jain": true,
+  "spice": 0,
+  "allergens": [],
+  "available": true
+ },
+ {
+  "id": "m21",
+  "restaurant_id": "r5",
+  "name": "Grilled Chicken Bowl",
+  "price": 290,
+  "diet": "nonveg",
+  "jain": false,
+  "spice": 1,
+  "allergens": [],
+  "available": true
+ },
+ {
+  "id": "m22",
+  "restaurant_id": "r6",
+  "name": "Dal Tadka",
+  "price": 160,
+  "diet": "veg",
+  "jain": false,
+  "spice": 1,
+  "allergens": [
+   "dairy"
+  ],
+  "available": true
+ }
+]
